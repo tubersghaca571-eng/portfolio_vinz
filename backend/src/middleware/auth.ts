@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import jwt from 'jsonwebtoken';
+import jwt, { SignOptions } from 'jsonwebtoken';
 import { prisma } from '@portfolio/shared';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'fallback-secret';
@@ -69,10 +69,13 @@ export const requireAdmin = (
 };
 
 export const generateToken = (user: { id: string; email: string; role: string }): string => {
+  const options: SignOptions = {
+    expiresIn: (process.env.JWT_EXPIRES_IN || '7d') as SignOptions['expiresIn'],
+  };
   return jwt.sign(
     { id: user.id, email: user.email, role: user.role },
     JWT_SECRET,
-    { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
+    options
   );
 };
 

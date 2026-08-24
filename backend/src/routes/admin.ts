@@ -82,10 +82,10 @@ router.get('/activity', async (req, res, next) => {
     ]);
 
     const activity = [
-      ...recentProjects.map(p => ({ type: 'project', ...p })),
-      ...recentPosts.map(p => ({ type: 'post', ...p })),
-      ...recentMessages.map(m => ({ type: 'message', ...m })),
-    ].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).slice(0, parseInt(limit as string));
+      ...recentProjects.map((p: any) => ({ type: 'project', ...p })),
+      ...recentPosts.map((p: any) => ({ type: 'post', ...p })),
+      ...recentMessages.map((m: any) => ({ type: 'message', ...m })),
+    ].sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).slice(0, parseInt(limit as string));
 
     res.json({ activity });
   } catch (error) {
