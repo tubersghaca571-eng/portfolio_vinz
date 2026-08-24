@@ -76,7 +76,7 @@ router.get('/categories', async (_req, res, next) => {
       _count: { category: true },
     });
     res.json({
-      categories: categories.map(c => ({
+      categories: categories.map((c: any) => ({
         value: c.category,
         count: c._count.category,
       })),
@@ -91,8 +91,8 @@ router.get('/tech-stack', async (_req, res, next) => {
     const projects = await prisma.project.findMany({
       select: { techStack: true },
     });
-    const allTech = projects.flatMap(p => p.techStack);
-    const techCount = allTech.reduce((acc, tech) => {
+    const allTech = projects.flatMap((p: any) => p.techStack);
+    const techCount = allTech.reduce((acc: Record<string, number>, tech: string) => {
       acc[tech] = (acc[tech] || 0) + 1;
       return acc;
     }, {} as Record<string, number>);
